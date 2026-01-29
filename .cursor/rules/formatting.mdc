@@ -1,0 +1,11 @@
+# 코딩 스타일 및 포맷팅
+
+- **Prettier**: 코드 포맷팅 자동화
+  - 세미콜론 사용 (`semi: true`)
+  - 더블 쿼트 사용 (`singleQuote: false`)
+  - 줄 길이: 80자 (`printWidth: 80`)
+  - 탭 너비: 2칸 (`tabWidth: 2`)
+- **ESLint**: 코드 품질 검사
+  - Next.js core-web-vitals 규칙 준수
+  - Prettier와 통합되어 포맷팅 충돌 방지
+- **Format on Save**: 파일 저장 시 자동 포맷팅 및 ESLint 수정 활성화

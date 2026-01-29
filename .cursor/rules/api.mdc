@@ -1,0 +1,42 @@
+# API 엔드포인트
+
+## 컨텐츠 검색
+
+- **URL**: `GET https://frontend.assignment.getliner.com/search/documents`
+- **Query Parameters**:
+  - `query` (최대 100자)
+  - `size` (최대 20개)
+  - `from` (무한 스크롤용)
+
+### 응답 예시
+
+```json
+{
+  "documents": [
+    {
+      "id": "a787c36f-586c-3551-8d2f-7efab493c2fc",
+      "faviconUrl": "https://www.google.com/s2/favicons?domain=https://github.com&sz=128",
+      "imageUrl": "https://avatars1.githubusercontent.com/u/21141794?s=400&v=4",
+      "title": "you-dont-need/You-Dont-Need-Lodash-Underscore - GitHub",
+      "url": "https://github.com/you-dont-need/You-Dont-Need-Lodash-Underscore",
+      "netloc": "github.com",
+      "isSaved": true
+    }
+  ],
+  "isLast": false
+}
+```
+
+## 컨텐츠 북마크 저장
+
+- **URL**: `POST https://frontend.assignment.getliner.com/collection/document/{document-id}`
+- **Response**:
+  - `200 OK` (saved) - 북마크 완료
+  - `401 Unauthorized` (can't access this api) - 에러
+
+## 컨텐츠 북마크 취소
+
+- **URL**: `DELETE https://frontend.assignment.getliner.com/collection/document/{document-id}`
+- **Response**:
+  - `200 OK` (deleted) - 북마크 취소 완료
+  - `401 Unauthorized` (can't access this api) - 에러
